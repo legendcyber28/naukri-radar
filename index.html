@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<title>Naukri Radar — सरकारी परीक्षा कैलेंडर</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='3' opacity='.45'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23fff' stroke-width='3' opacity='.75'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23ffd166'/%3E%3Cpath d='M32 32 L48 20' stroke='%23ffd166' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#151a21; --ink2:#4d5665; --ink3:#78828f;
+  --line:#e4e0d6; --line2:#efecE4; --brand:#0b6e4f; --brand-soft:#e8f4ef; --brand2:#0f8a63;
+  --red:#b42318; --red-soft:#fdeceb; --amber:#b45309; --amber-soft:#fdf3e3;
+  --blue:#1d4ed8; --blue-soft:#eaeffd; --slate:#475569; --slate-soft:#eef1f5;
+  --purple:#6d28d9; --purple-soft:#f1ecfd; --pink:#be123c; --pink-soft:#fdebf0;
+  --teal:#0f766e; --teal-soft:#e6f4f2; --magenta:#a21caf; --magenta-soft:#fbeafa;
+  --radius:14px; --shadow:0 1px 2px rgba(21,26,33,.05), 0 8px 24px -18px rgba(21,26,33,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",sans-serif;
+  font-size:15.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{margin:0; line-height:1.25; letter-spacing:-.011em}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+.wrap{max-width:1000px; margin:0 auto; padding:0 16px}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky; top:0; z-index:30; background:rgba(246,244,239,.92);
+  backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line);
+}
+.top-in{display:flex; align-items:center; gap:12px; height:60px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;background:var(--brand); display:grid;place-items:center; flex:0 0 auto;
+  box-shadow:0 2px 6px rgba(11,110,79,.25);
+}
+.brand-mark svg{width:22px;height:22px;display:block}
+.brand-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.brand-name{display:block; font-weight:700; font-size:16.5px; letter-spacing:-.02em; white-space:nowrap; line-height:1.15}
+.brand-sub{display:block; font-size:11px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2}
+.top-right{margin-left:auto; display:flex; align-items:center; gap:8px}
+.lang{
+  display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:2px; gap:2px;
+}
+.lang button{
+  padding:5px 11px; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--ink2);
+}
+.lang button[aria-pressed="true"]{background:var(--ink); color:#fff}
+.today-chip{
+  display:none; font-size:12px; color:var(--ink2); background:#fff; border:1px solid var(--line);
+  border-radius:999px; padding:6px 12px; white-space:nowrap;
+}
+
+/* ---------- desktop nav ---------- */
+nav.tabs{display:none; gap:4px; margin-left:8px}
+nav.tabs a{
+  padding:7px 13px; border-radius:9px; font-size:13.5px; font-weight:600; color:var(--ink2);
+}
+nav.tabs a.on{background:#fff; color:var(--ink); border:1px solid var(--line)}
+
+/* ---------- bottom nav ---------- */
+nav.bottom{
+  position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex;
+  background:rgba(255,255,255,.96); backdrop-filter:blur(14px); border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+nav.bottom a{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 2px;
+  font-size:11px; font-weight:600; color:var(--ink3); border-radius:10px;
+}
+nav.bottom a.on{color:var(--brand)}
+nav.bottom svg{width:21px;height:21px;display:block}
+
+/* ---------- page head ---------- */
+.page{padding:20px 0 8px}
+.page-title{font-size:24px; font-weight:750; letter-spacing:-.025em}
+.page-sub{color:var(--ink2); font-size:13.5px; margin-top:5px; max-width:62ch}
+.section-title{font-size:15px; font-weight:700; margin:26px 0 10px; display:flex; align-items:center; gap:8px}
+.section-title .count{font-size:12px; font-weight:600; color:var(--ink3); background:#fff; border:1px solid var(--line); border-radius:999px; padding:1px 8px}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+.stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px}
+.stat b{display:block; font-size:20px; font-weight:750; letter-spacing:-.02em}
+.stat span{font-size:11.5px; color:var(--ink2); line-height:1.3; display:block; margin-top:2px}
+.stat.urgent b{color:var(--red)}
+
+/* ---------- filters ---------- */
+.filters{display:flex; align-items:center; gap:7px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.flabel{flex:0 0 auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink3); padding-right:2px}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:#fff;
+  font-size:13px; font-weight:600; color:var(--ink2); white-space:nowrap;
+}
+.chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* ---------- exam cards ---------- */
+.list{display:grid; gap:10px; margin-top:6px}
+@media(min-width:760px){ .list{grid-template-columns:1fr 1fr} }
+.exam{
+  position:relative; display:block; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px 14px 12px 16px; overflow:hidden; box-shadow:var(--shadow);
+  transition:border-color .15s, transform .15s;
+}
+.exam:active{transform:scale(.995)}
+.exam::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c,var(--brand))}
+.exam-top{display:flex; align-items:flex-start; gap:8px}
+.exam-name{font-weight:700; font-size:15.5px; letter-spacing:-.012em; line-height:1.3}
+.exam-org{font-size:12px; color:var(--ink3); margin-top:2px}
+.badge{
+  margin-left:auto; flex:0 0 auto; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;
+  white-space:nowrap; letter-spacing:.01em;
+}
+.b-open{background:var(--brand-soft); color:var(--brand)}
+.b-last{background:var(--red-soft); color:var(--red)}
+.b-soon{background:var(--amber-soft); color:var(--amber)}
+.b-exam{background:var(--slate-soft); color:var(--slate)}
+.b-soon2{background:var(--blue-soft); color:var(--blue)}
+.exam-hi{font-size:13px; color:var(--ink2); margin-top:7px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.exam-meta{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:11px; font-size:12.5px; color:var(--ink2)}
+.exam-meta b{color:var(--ink); font-weight:650}
+.exam-foot{display:flex; align-items:center; gap:8px; margin-top:11px; padding-top:10px; border-top:1px dashed var(--line)}
+.pill{font-size:11.5px; font-weight:600; color:var(--ink2); background:#f4f2ec; border-radius:6px; padding:3px 8px}
+.foot-right{margin-left:auto; font-size:12px; font-weight:650; color:var(--brand); display:flex; align-items:center; gap:3px; white-space:nowrap}
+.foot-right svg{width:14px;height:14px}
+.cat-tag{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--c); background:color-mix(in srgb, var(--c) 10%, #fff); border-radius:5px; padding:2px 7px}
+
+/* ---------- detail ---------- */
+.back svg{width:16px;height:16px}
+.back{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--ink2); padding:16px 0 0}
+.detail-hero{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow)}
+.detail-hero .cat-row{display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap}
+.detail-hero h1{font-size:23px; font-weight:750; letter-spacing:-.025em}
+.detail-hero .hi-name{font-size:14px; color:var(--ink2); margin-top:4px}
+.hero-note{margin-top:12px; font-size:13.5px; color:var(--ink2); background:#faf9f5; border:1px solid var(--line2); border-radius:10px; padding:11px 12px}
+.keyfacts{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line2); border:1px solid var(--line2); border-radius:12px; overflow:hidden; margin-top:14px}
+.kf{background:#fff; padding:11px 12px}
+.kf span{display:block; font-size:11.5px; color:var(--ink3); font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+.kf b{display:block; font-size:14.5px; margin-top:3px; font-weight:700; letter-spacing:-.01em}
+.kf small{display:block; font-size:11.5px; color:var(--ink3); margin-top:2px}
+.block{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px}
+.block h3{font-size:14px; font-weight:700; display:flex; align-items:center; gap:7px}
+.block h3 .ico{width:18px;height:18px;color:var(--brand)}
+.block p{margin:9px 0 0; font-size:13.5px; color:var(--ink2)}
+table{width:100%; border-collapse:collapse; margin-top:11px; font-size:13px}
+th,td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--line2)}
+th{font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink3); font-weight:700}
+td:first-child,th:first-child{padding-left:0}
+td:last-child,th:last-child{padding-right:0; text-align:right}
+tr:last-child td{border-bottom:0}
+.mono{font-variant-numeric:tabular-nums}
+.timeline{margin-top:12px; position:relative; padding-left:20px}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:8px; width:2px; background:var(--line)}
+.tl{position:relative; padding-bottom:14px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:""; position:absolute; left:-19px; top:5px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--line)}
+.tl.done::before{background:var(--brand); border-color:var(--brand)}
+.tl.now::before{background:var(--red); border-color:var(--red); box-shadow:0 0 0 4px var(--red-soft)}
+.tl .t{font-size:13.5px; font-weight:650}
+.tl .d{font-size:12.5px; color:var(--ink2); margin-top:1px}
+.cta-row{display:flex; gap:9px; margin-top:16px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 16px; border-radius:11px;
+  font-size:14px; font-weight:650; border:1px solid transparent;
+}
+.btn-primary{background:var(--brand); color:#fff}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink)}
+.btn svg{width:16px;height:16px}
+.note-box{margin-top:12px}
+.note-box textarea{
+  width:100%; min-height:74px; resize:vertical; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+  font-size:13.5px; background:#faf9f5;
+}
+.src{margin-top:18px; font-size:11.5px; color:var(--ink3); line-height:1.55}
+.src a{color:var(--ink2); text-decoration:underline; text-decoration-color:var(--line)}
+
+/* ---------- eligibility ---------- */
+.form-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:14px; box-shadow:var(--shadow)}
+.field{margin-bottom:15px}
+.field:last-child{margin-bottom:0}
+.field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink2); margin-bottom:7px; text-transform:uppercase; letter-spacing:.04em}
+.seg{display:flex; flex-wrap:wrap; gap:6px}
+.seg button{
+  padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:600; color:var(--ink2);
+}
+.seg button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+.numrow{display:flex; align-items:center; gap:10px}
+input[type=number],input[type=text]{
+  width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#faf9f5; font-size:15px;
+}
+input[type=number]{max-width:120px}
+.verdict{
+  margin-top:18px; display:grid; gap:9px;
+}
+.vcard{background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px 14px; display:flex; gap:11px; align-items:flex-start}
+.vcard.yes{border-left:4px solid var(--brand)}
+.vcard.no{border-left:4px solid var(--line); opacity:.82}
+.vcard.maybe{border-left:4px solid var(--amber)}
+.vmark{width:22px;height:22px;border-radius:50%; flex:0 0 auto; display:grid; place-items:center; margin-top:1px}
+.vmark.yes{background:var(--brand-soft); color:var(--brand)}
+.vmark.no{background:var(--slate-soft); color:var(--slate)}
+.vmark.maybe{background:var(--amber-soft); color:var(--amber)}
+.vmark svg{width:13px;height:13px}
+.vbody{min-width:0; flex:1}
+.vname{display:block; font-weight:700; font-size:14.5px; line-height:1.3}
+.vwhy{display:block; font-size:12.5px; color:var(--ink2); margin-top:4px}
+.vwhy .ok{color:var(--brand); font-weight:600}
+.vwhy .bad{color:var(--red); font-weight:600}
+.vwhy .warn{color:var(--amber); font-weight:600}
+
+/* ---------- saved ---------- */
+.empty{text-align:center; padding:44px 20px; color:var(--ink2); background:#fff; border:1px dashed var(--line); border-radius:16px; margin-top:14px}
+.empty svg{width:38px;height:38px;color:var(--ink3); margin-bottom:10px}
+.empty b{display:block; font-size:15px; color:var(--ink); margin-bottom:4px}
+.empty p{font-size:13px; margin:0 auto; max-width:34ch}
+
+/* ---------- misc ---------- */
+.offline-note{
+  display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:var(--ink2);
+  background:var(--brand-soft); border:1px solid #cfe6dc; border-radius:12px; padding:11px 13px; margin-top:16px;
+}
+.offline-note svg{width:16px;height:16px;color:var(--brand); flex:0 0 auto; margin-top:1px}
+footer.foot{padding:26px 0 10px; font-size:11.5px; color:var(--ink3); text-align:center; line-height:1.7}
+.hidden{display:none !important}
+@media(min-width:820px){
+  body{padding-bottom:30px}
+  nav.bottom{display:none}
+  nav.tabs{display:flex}
+  .today-chip{display:block}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .keyfacts{grid-template-columns:repeat(3,1fr)}
+  .page-title{font-size:28px}
+}
+@media print{ nav.bottom,nav.tabs,.lang,.cta-row{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><div class="wrap" style="padding:40px 16px">इस ऐप को चलाने के लिए JavaScript चाहिए। / This app needs JavaScript.</div></noscript>
+<script>
+const I18N = {
+  hi: {
+    brand:'नौकरी रडार', tagline:'सरकारी परीक्षा का पूरा कैलेंडर, एक जगह',
+    nav_cal:'कैलेंडर', nav_check:'पात्रता', nav_saved:'सेव किए',
+    today:'आज', open_now:'आवेदन खुले', closing7:'7 दिन में बंद', tracked:'कुल ट्रैक',
+    title_cal:'आने वाली सरकारी परीक्षाएँ',
+    sub_cal:'हर नोटिफ़िकेशन की आख़िरी तारीख़, पद, फ़ीस और योग्यता एक जगह। तारीख़ें आधिकारिक नोटिस से ली गई हैं।',
+    f_all:'सब', f_open:'आवेदन खुला', f_soon:'जल्दी बंद', f_exam:'परीक्षा चरण', f_ann:'नोटिफ़िकेशन बाकी',
+    last_date:'आख़िरी तारीख़', posts:'पद', fee:'फ़ीस', age:'उम्र',
+    days_left:'{n} दिन बचे', day_left:'आज आख़िरी दिन', tomorrow:'कल आख़िरी दिन', closed:'बंद हो गया',
+    apply_from:'{d} से आवेदन', exam_stage:'परीक्षा चरण', notice_awaited:'नोटिफ़िकेशन बाकी',
+    see_details:'पूरी जानकारी', open_apps:'आवेदन खुले', exam_apps:'परीक्षा चरण में', ann_apps:'नोटिफ़िकेशन का इंतज़ार',
+    title_check:'कौन-से एग्ज़ाम आप दे सकते हैं?',
+    sub_check:'अपनी योग्यता, उम्र और वर्ग डालिए। ऐप बताएगा किस एग्ज़ाम में आप आवेदन कर सकते हैं और किसमें नहीं, वजह के साथ।',
+    your_qual:'आपकी सबसे ऊँची पढ़ाई', your_age:'आपकी उम्र', your_cat:'वर्ग', your_gender:'लिंग', your_pwbd:'दिव्यांगता (PwBD)',
+    male:'पुरुष', female:'महिला', other:'अन्य', yes:'हाँ', no:'नहीं',
+    can_apply:'आप आवेदन कर सकते हैं', maybe_apply:'नोटिस देखनी होगी', cannot_apply:'इनके लिए पात्र नहीं',
+    reason_qual_ok:'योग्यता मिलती है', reason_qual_bad:'योग्यता कम है', reason_age_ok:'उम्र ठीक है',
+    reason_age_bad:'उम्र सीमा से बाहर', reason_age_unknown:'आयु-सीमा नोटिस में देखें',
+    relax_note:'{c} वर्ग की {n} साल की छूट मानकर जाँचा',
+    qual_10:'10वीं', qual_12:'12वीं', qual_iti:'10वीं + ITI', qual_diploma:'डिप्लोमा', qual_grad:'स्नातक',
+    qual_btech:'B.E / B.Tech', qual_pg:'परास्नातक', qual_mbbs:'MBBS', qual_ca:'CA / CMA', qual_llb:'LLB',
+    title_saved:'सेव किए हुए एग्ज़ाम', sub_saved:'जिन एग्ज़ाम पर नज़र रखनी है वो यहाँ रहेंगे। आपके नोट्स भी इसी फ़ोन में सेव रहते हैं।',
+    empty_saved:'अभी कुछ सेव नहीं किया', empty_saved_p:'किसी भी एग्ज़ाम के पेज पर “सेव करें” दबाइए, वो यहाँ आ जाएगा।',
+    save:'सेव करें', saved:'सेव किया', unsave:'सेव से हटाएँ',
+    apply_now:'आधिकारिक साइट पर आवेदन', official:'आधिकारिक साइट',
+    timeline:'तारीख़ों का क्रम', fee_table:'फ़ीस', cutoff:'पिछले साल के कटऑफ़', eligibility:'योग्यता और उम्र',
+    category:'वर्ग', amount:'रकम', cycle:'चक्र', stage:'स्टेज', outof:'{n} में से',
+    my_note:'मेरा नोट', note_ph:'जैसे: फ़ॉर्म भरना है, फ़ोटो बनवानी है…',
+    src_line:'स्रोत', verified:'{d} को आधिकारिक नोटिस से जाँचा गया',
+    cutoff_none:'इस परीक्षा का आधिकारिक कटऑफ़ ऐप में नहीं है। वो रिज़ल्ट PDF में छपता है।',
+    vacancy:'कुल पद', age_as_on:'उम्र की गिनती', as_on:'{d} के हिसाब से', not_known:'नोटिस में',
+    offline:'पूरा ऐप एक ही फ़ाइल में है — इंटरनेट बंद होने पर भी चलेगा। आपका डेटा इसी फ़ोन में रहता है।',
+    foot:'तारीख़ें और नंबर आधिकारिक नोटिस से लिए गए हैं। फ़ॉर्म भरने से पहले नोटिस एक बार खुद पढ़ लें, तारीख़ें बदलती रहती हैं।',
+    free:'मुफ़्त', all_cat:'सब', cat_label:'श्रेणी', yr:'साल', apply_win:'आवेदन की खिड़की', next_up:'अगला कदम',
+    all_clear:'फ़िल्टर हटाएँ', no_match:'इस फ़िल्टर में कुछ नहीं मिला', no_match_p:'ऊपर से कोई दूसरा फ़िल्टर चुनिए।'
+  },
+  en: {
+    brand:'Naukri Radar', tagline:'Every sarkari exam deadline, in one place',
+    nav_cal:'Calendar', nav_check:'Eligibility', nav_saved:'Saved',
+    today:'Today', open_now:'Applications open', closing7:'Closing in 7 days', tracked:'Tracked',
+    title_cal:'Upcoming government exams',
+    sub_cal:'Last date, posts, fee and eligibility for every live notification, in one place. Dates are taken from the official notice.',
+    f_all:'All', f_open:'Open now', f_soon:'Closing soon', f_exam:'Exam stage', f_ann:'Notice awaited',
+    last_date:'Last date', posts:'Posts', fee:'Fee', age:'Age',
+    days_left:'{n} days left', day_left:'Last day today', tomorrow:'Last date tomorrow', closed:'Closed',
+    apply_from:'Apply from {d}', exam_stage:'Exam stage', notice_awaited:'Notice awaited',
+    see_details:'Full details', open_apps:'Applications open', exam_apps:'At exam stage', ann_apps:'Waiting for the notice',
+    title_check:'Which exams can you apply for?',
+    sub_check:'Enter your qualification, age and category. The app shows which exams you can apply for, and why not for the rest.',
+    your_qual:'Highest qualification', your_age:'Your age', your_cat:'Category', your_gender:'Gender', your_pwbd:'Disability (PwBD)',
+    male:'Male', female:'Female', other:'Other', yes:'Yes', no:'No',
+    can_apply:'You can apply', maybe_apply:'Check the notice', cannot_apply:'Not eligible',
+    reason_qual_ok:'Qualification matches', reason_qual_bad:'Qualification short', reason_age_ok:'Age is within limit',
+    reason_age_bad:'Outside the age limit', reason_age_unknown:'Age limit is in the notice',
+    relax_note:'Checked with the {n}-year relaxation for {c}',
+    qual_10:'Class 10', qual_12:'Class 12', qual_iti:'Class 10 + ITI', qual_diploma:'Diploma', qual_grad:'Graduate',
+    qual_btech:'B.E / B.Tech', qual_pg:'Post graduate', qual_mbbs:'MBBS', qual_ca:'CA / CMA', qual_llb:'LLB',
+    title_saved:'Saved exams', sub_saved:'The exams you are tracking live here. Your notes stay on this phone.',
+    empty_saved:'Nothing saved yet', empty_saved_p:'Tap “Save” on any exam page and it shows up here.',
+    save:'Save', saved:'Saved', unsave:'Remove',
+    apply_now:'Apply on the official site', official:'Official site',
+    timeline:'Dates', fee_table:'Fee', cutoff:'Past cutoffs', eligibility:'Qualification and age',
+    category:'Category', amount:'Amount', cycle:'Cycle', stage:'Stage', outof:'out of {n}',
+    my_note:'My note', note_ph:'e.g. fill the form, get photos ready…',
+    src_line:'Source', verified:'Checked against the official notice on {d}',
+    cutoff_none:'The official cutoff for this exam is not in the app. It is published in the result PDF.',
+    vacancy:'Total posts', age_as_on:'Age reckoned as on', as_on:'as on {d}', not_known:'In the notice',
+    offline:'The whole app is one file, so it keeps working with no internet. Your data stays on this phone.',
+    foot:'Dates and numbers are taken from the official notices. Read the notice once yourself before you fill the form, because dates do move.',
+    free:'Free', all_cat:'All', cat_label:'Category', yr:'years', apply_win:'Application window', next_up:'Next step',
+    all_clear:'Clear filters', no_match:'Nothing matches this filter', no_match_p:'Pick another filter above.'
+  }
+};
+
+/* ---------- categories ---------- */
+const CATS = [
+  {id:'ssc',  hi:'SSC',        en:'SSC',        c:'#1d4ed8'},
+  {id:'upsc', hi:'UPSC',       en:'UPSC',       c:'#6d28d9'},
+  {id:'bank', hi:'बैंक',        en:'Banking',    c:'#0b6e4f'},
+  {id:'rail', hi:'रेलवे',       en:'Railways',   c:'#b45309'},
+  {id:'def',  hi:'रक्षा',       en:'Defence',    c:'#0f766e'},
+  {id:'psu',  hi:'सरकारी संस्थान', en:'PSU',      c:'#be123c'},
+  {id:'ins',  hi:'बीमा',        en:'Insurance',  c:'#a21caf'},
+  {id:'reg',  hi:'नियामक',      en:'Regulator',  c:'#4338ca'}
+];
+
+/* ---------- exams ----------
+   Every date, fee, age band and vacancy count below was read off the
+   recruiter's own notice or official page on 26 Dec 2026. The source
+   URL on each exam points at the document it came from.
+*/
+const EXAMS = [
+
+/* ================= APPLICATIONS OPEN ================= */
+{
+  id:'nabard-a', cat:'bank', phase:'apply',
+  name:'NABARD Assistant Manager Grade A', hi:'नाबार्ड असिस्टेंट मैनेजर ग्रेड A',
+  full:'Assistant Manager in Grade ‘A’ — RDBS / Rajbhasha / Protocol & Security',
+  org:'NABARD', orgHi:'नेशनल बैंक फ़ॉर एग्रीकल्चर एंड रूरल डेवलपमेंट',
+  applyStart:'2026-12-23', applyEnd:'2027-01-11',
+  vacancies:158, vacNote:'RDBS 150, राजभाषा 4, सुरक्षा सेवा 4', vacNoteEn:'RDBS 150, Rajbhasha 4, Protocol & Security 4',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक (RDBS जनरल)। CA, CS, IT, कृषि, सांख्यिकी की अलग स्ट्रीम भी हैं।',
+  qualNoteEn:'Bachelor’s degree in any discipline (RDBS General). Separate streams for CA, CS, IT, agriculture, statistics.',
+  ageMin:21, ageMax:30, ageAsOn:'2026-12-01', ageNote:'SC/ST 5 साल, OBC 3 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'SC/ST 5 years, OBC 3 years, PwBD 10 years relaxation',
+  fee:{gen:850, obc:850, ews:850, sc:150, st:150, pwbd:150},
+  feeNote:'GST अलग। SC/ST/PwBD के लिए सिर्फ़ ₹150 intimation charge।',
+  feeNoteEn:'GST extra. SC/ST/PwBD pay only the ₹150 intimation charge.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-12-23'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-01-11'},
+    {hi:'प्री परीक्षा (Phase-I)', en:'Prelims (Phase-I)', d:'2027-02-01'},
+    {hi:'मेन्स (Phase-II)', en:'Mains (Phase-II)', d:'2027-03-14'},
+    {hi:'साइकोमेट्रिक टेस्ट', en:'Psychometric test', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'}
+  ],
+  link:'https://www.nabard.org/careers-notices1.aspx?cid=693&id=26',
+  source:'https://staticimg.amarujala.com/assets/applications/2026/12/23/nabard-2144954755final-advertisement-grade-a-2026_6b2b76ebf018d.pdf',
+  sourceLabel:'NABARD advertisement 06/Grade A/2026-27 (PDF)',
+  noteHi:'ग्रामीण बैंकिंग में ग्रेड A अफ़सर। 158 पद, प्री 1 फ़रवरी और मेन्स 14 मार्च 2027 को। सैलरी शुरुआती बेसिक ₹62,500।',
+  noteEn:'Grade A officer in rural development banking. 158 posts, prelims on 1 Feb and mains on 14 Mar 2027. Starting basic ₹62,500.'
+},
+{
+  id:'oicl-ao', cat:'ins', phase:'apply',
+  name:'OICL Administrative Officer (Scale-I)', hi:'ओआईसीएल एडमिनिस्ट्रेटिव ऑफ़िसर',
+  full:'Administrative Officer (Scale-I) — Generalist and Specialist',
+  org:'Oriental Insurance Company Ltd', orgHi:'ओरिएंटल इंश्योरेंस',
+  applyStart:'2026-12-29', applyEnd:'2027-01-12',
+  vacancies:596, vacNote:'जनरलिस्ट 200, स्पेशलिस्ट 396', vacNoteEn:'Generalist 200, Specialist 396',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक (जनरलिस्ट)। स्पेशलिस्ट के लिए संबंधित डिग्री।',
+  qualNoteEn:'Graduation in any discipline for Generalist; relevant degree for Specialist posts.',
+  ageMin:21, ageMax:30, ageAsOn:'', ageNote:'SC/ST 5 साल, OBC 3 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'SC/ST 5 years, OBC 3 years, PwBD 10 years relaxation',
+  fee:{gen:1000, obc:1000, ews:1000, sc:250, st:250, pwbd:250},
+  feeNote:'GST सहित। SC/ST/PwBD ₹250।',
+  feeNoteEn:'GST included. SC/ST/PwBD pay ₹250.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-12-29'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-01-12'},
+    {hi:'प्री परीक्षा', en:'Prelims', d:'2027-01-25', t:true},
+    {hi:'मेन्स', en:'Mains', d:'2027-03-07', t:true},
+    {hi:'इंटरव्यू', en:'Interview', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'}
+  ],
+  link:'https://orientalinsurance.org.in/',
+  source:'https://www.educationtimes.com/news-oicl-ao-recruitment-2026-596-administrative-officer-posts-announced/articleshow/136947913.cms',
+  sourceLabel:'OICL short notice 23 Dec 2026 (coverage with dates)',
+  noteHi:'सरकारी बीमा कंपनी में स्केल-1 अफ़सर। 23 दिसम्बर को शॉर्ट नोटिस आया, फ़ॉर्म 29 दिसम्बर से खुलेंगे। प्री 25 जनवरी को।',
+  noteEn:'Scale-1 officer in a public sector insurer. Short notice on 23 Dec; forms open 29 Dec. Prelims on 25 Jan.'
+},
+{
+  id:'rrc-er-apprentice', cat:'rail', phase:'apply',
+  name:'RRC Eastern Railway Act Apprentice', hi:'आरआरसी पूर्व रेलवे एक्ट अप्रेंटिस',
+  full:'Act Apprentice training slots, Eastern Railway — Notice RRC/ER/Act Apprentices/2026-27',
+  org:'Railway Recruitment Cell, Eastern Railway', orgHi:'पूर्व रेलवे, कोलकाता',
+  applyStart:'2026-12-22', applyEnd:'2027-01-21',
+  vacancies:3304, vacNote:'फ़िटर, इलेक्ट्रीशियन, वेल्डर, मशीनिस्ट समेत कई ट्रेड', vacNoteEn:'Fitter, Electrician, Welder, Machinist and other trades',
+  quals:['iti'], qualNote:'10वीं में कुल 50% अंक + उसी ट्रेड का NCVT/SCVT ITI सर्टिफ़िकेट',
+  qualNoteEn:'Class 10 with 50% aggregate plus an NCVT/SCVT ITI certificate in the notified trade',
+  ageMin:15, ageMax:24, ageAsOn:'2027-01-21', ageNote:'SC/ST 5 साल, OBC 3 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'SC/ST 5 years, OBC 3 years, PwBD 10 years relaxation',
+  fee:{gen:100, obc:100, ews:100, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'SC/ST/PwBD/महिला के लिए कोई फ़ीस नहीं।',
+  feeNoteEn:'No fee for SC/ST/PwBD/women.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-12-22'},
+    {hi:'आख़िरी तारीख़ (शाम 6 बजे)', en:'Last date (6 pm)', d:'2027-01-21'},
+    {hi:'मेरिट लिस्ट', en:'Merit list', txtHi:'10वीं और ITI के औसत से', txtEn:'Average of Class 10 and ITI marks'}
+  ],
+  link:'https://rrcer.org/',
+  source:'https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf',
+  sourceLabel:'RRC/ER notification RRC/ER/Act Apprentices/2026-27 (PDF)',
+  noteHi:'यह नौकरी नहीं, अप्रेंटिसशिप ट्रेनिंग है — लेकिन रेलवे में नौकरी का सबसे सीधा रास्ता। चयन सिर्फ़ 10वीं और ITI के नंबरों से, कोई लिखित परीक्षा नहीं।',
+  noteEn:'This is apprenticeship training, not a job — but the most direct route into railway jobs. Selection is only on Class 10 and ITI marks, no written exam.'
+},
+{
+  id:'asrb-ta', cat:'psu', phase:'apply',
+  name:'ASRB ICAR Technical Assistant (T-3 / T-4)', hi:'एएसआरबी आईसीएआर टेक्निकल असिस्टेंट',
+  full:'Technical Assistant (T-3) in ICAR institutes and Senior Technical Assistant (T-4) in KVKs',
+  org:'Agricultural Scientists Recruitment Board', orgHi:'कृषि वैज्ञानिक भर्ती बोर्ड',
+  applyStart:'2026-11-18', applyEnd:'2027-01-06',
+  vacancies:1393, vacNote:'T-3 करीब 1,254 और T-4 करीब 139', vacNoteEn:'About 1,254 T-3 and 139 T-4',
+  quals:['grad','btech'], qualNote:'फ़ंक्शनल ग्रुप के हिसाब से स्नातक डिग्री (कृषि, बागवानी, बायोटेक, फ़ूड साइंस, डेयरी आदि)',
+  qualNoteEn:'Bachelor’s degree by functional group (agriculture, horticulture, biotech, food science, dairy and others)',
+  ageMin:21, ageMax:30, ageAsOn:'2026-12-17', ageNote:'SC/ST 5 साल, OBC 3 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'SC/ST 5 years, OBC 3 years, PwBD 10 years relaxation',
+  fee:{gen:300, obc:150, ews:150, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'T-3 और T-4 दोनों के लिए ₹600। SC/ST/PwBD/महिला/ट्रांसजेंडर के लिए शून्य।',
+  feeNoteEn:'₹600 if applying for both T-3 and T-4. Nil for SC/ST/PwBD/women/transgender.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-11-18'},
+    {hi:'आख़िरी तारीख़ (बढ़ाई गई)', en:'Last date (extended)', d:'2027-01-06'},
+    {hi:'प्री-CBT', en:'Preliminary CBT', txtHi:'फ़रवरी 2027 (तारीख़ बाद में)', txtEn:'February 2027 (date to be announced)'}
+  ],
+  link:'https://asrb.gov.in/',
+  source:'https://hpgeneralstudies.com/asrb-icar-technical-assistant-t3-t4-recruitment-2026-1393-posts/',
+  sourceLabel:'ASRB addendum 23 Dec 2026 (extension + fee table)',
+  noteHi:'आख़िरी तारीख़ 23 दिसम्बर को 6 जनवरी 2027 तक बढ़ी। फ़ीस भरतकोश से जमा होती है, योग्यता 17 दिसम्बर 2026 के हिसाब से।',
+  noteEn:'Last date extended to 6 Jan 2027 by the 23 Dec addendum. Fee is paid through Bharatkosh; eligibility is counted as on 17 Dec 2026.'
+},
+{
+  id:'bhel-et', cat:'psu', phase:'apply',
+  name:'BHEL Engineer / Supervisor Trainee', hi:'बीएचईएल इंजीनियर और सुपरवाइज़र ट्रेनी',
+  full:'Engineer Trainee & Executive Trainee (Advt. 02/2026) and Supervisor Trainee (Advt. 03/2026)',
+  org:'Bharat Heavy Electricals Ltd', orgHi:'भारत हेवी इलेक्ट्रिकल्स',
+  applyStart:'2026-11-25', applyEnd:'2026-12-28',
+  vacancies:415, vacNote:'ET 200 (मैकेनिकल 80, इलेक्ट्रिकल 30, इलेक्ट्रॉनिक्स 25, सिविल 15, HR 20, फ़ाइनेंस 20, IT 10) + ST 215',
+  vacNoteEn:'200 ET (Mechanical 80, Electrical 30, Electronics 25, Civil 15, HR 20, Finance 20, IT 10) + 215 ST',
+  quals:['btech','diploma','pg','ca'], qualNote:'ET: B.E/B.Tech (संबंधित ब्रांच), CA/CMA या HR में PG। ST: डिप्लोमा या BBA/B.Com 65% के साथ।',
+  qualNoteEn:'ET: B.E/B.Tech in the relevant branch, CA/CMA or a PG in HR. ST: diploma or BBA/B.Com with 65%.',
+  ageMin:18, ageMax:27, ageAsOn:'2026-11-01', ageNote:'ET 27 साल (2 साल का PG हो तो 29), Executive Trainee 29, ST 27',
+  ageNoteEn:'ET 27 years (29 with a 2-year PG), Executive Trainee 29, ST 27',
+  fee:{gen:1072, obc:1072, ews:1072, sc:472, st:472, pwbd:472},
+  feeNote:'SC/ST/PwBD/Ex-SM ₹472 (सिर्फ़ प्रोसेसिंग फ़ीस)।',
+  feeNoteEn:'SC/ST/PwBD/Ex-SM pay ₹472 (processing fee only).',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-11-25'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2026-12-28'},
+    {hi:'कंप्यूटर बेस्ड एग्ज़ाम', en:'Computer based exam', d:'2027-01-27', t:true},
+    {hi:'एडमिट कार्ड', en:'Admit card', txtHi:'परीक्षा से करीब 7 दिन पहले', txtEn:'About 7 days before the exam'}
+  ],
+  link:'https://careers.bhel.in/',
+  source:'https://www.ndtv.com/education/bhel-recruitment-2027-415-executive-trainee-supervisor-trainee-posts-apply-by-december-28-12416053',
+  sourceLabel:'BHEL Advt 02/2026 and 03/2026 (dates, posts, fee)',
+  noteHi:'आख़िरी तारीख़ 28 दिसम्बर — सिर्फ़ 2 दिन बचे हैं। CBE 27 जनवरी 2027 को।',
+  noteEn:'Last date 28 Dec — only 2 days left. CBE on 27 Jan 2027.'
+},
+{
+  id:'navy-ssc-28', cat:'def', phase:'apply',
+  name:'Indian Navy SSC Officer (Jan 2028 course)', hi:'भारतीय नौसेना एसएससी ऑफ़िसर (जनवरी 2028 कोर्स)',
+  full:'Short Service Commission Officer, ST 28 course — Executive, Education, Technical and Law branches',
+  org:'Indian Navy', orgHi:'भारतीय नौसेना',
+  applyStart:'2027-01-01', applyEnd:'2027-02-04',
+  vacancies:270, vacNote:'GS(X)/हाइड्रो 80, पायलट 24, इंजीनियरिंग 28, इलेक्ट्रिकल 55, नेवल कंस्ट्रक्टर 18 आदि',
+  vacNoteEn:'GS(X)/Hydro 80, Pilot 24, Engineering 28, Electrical 55, Naval Constructor 18 and more',
+  quals:['btech','llb'], qualNote:'B.E/B.Tech में 60% (एंट्री के हिसाब से ब्रांच)। Law एंट्री के लिए LLB 55% के साथ।',
+  qualNoteEn:'B.E/B.Tech with 60% in the branch the entry asks for. Law entry needs LLB with 55%.',
+  ageMin:null, ageMax:null, ageAsOn:'',
+  ageNote:'जन्म तिथि के हिसाब से: GS(X)/लॉजिस्टिक्स/इंजीनियरिंग 02-01-2003 से 01-07-2008, पायलट 02-01-2004 से 01-01-2009, ATC/एजुकेशन 02-01-2003 से 01-01-2007, लॉ 02-01-2001 से 01-01-2006',
+  ageNoteEn:'By date of birth: GS(X)/Logistics/Engineering 02-01-2003 to 01-07-2008, Pilot 02-01-2004 to 01-01-2009, ATC/Education 02-01-2003 to 01-01-2007, Law 02-01-2001 to 01-01-2006',
+  fee:null, feeNote:'नौसेना की एसएससी भर्ती में आम तौर पर कोई आवेदन शुल्क नहीं होता — नोटिस में फ़ीस का ज़िक्र नहीं।',
+  feeNoteEn:'Navy SSC entries usually carry no application fee; the notice mentions none.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2027-01-01'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-02-04'},
+    {hi:'SSB इंटरव्यू', en:'SSB interview', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'},
+    {hi:'INA एझिमाला में ट्रेनिंग', en:'Training at INA Ezhimala', txtHi:'जनवरी 2028 से', txtEn:'From January 2028'}
+  ],
+  link:'https://www.joinindiannavy.gov.in/',
+  source:'https://staticimg.amarujala.com/assets/applications/2026/12/25/ssc-jan-28-notification_6b2df81a3046d.pdf',
+  sourceLabel:'Indian Navy SSC Jan 2028 (ST 28) notification (PDF)',
+  noteHi:'अविवाहित पुरुष और महिलाएँ दोनों। 60% वाले B.E/B.Tech वालों के लिए सबसे बड़ा रास्ता — 270 पद।',
+  noteEn:'Open to unmarried men and women. The biggest route for B.E/B.Tech holders with 60% — 270 posts.'
+},
+{
+  id:'esic-imo', cat:'psu', phase:'apply',
+  name:'ESIC Insurance Medical Officer Grade-II', hi:'ईएसआईसी इंश्योरेंस मेडिकल ऑफ़िसर ग्रेड-2',
+  full:'Insurance Medical Officer Grade-II in ESIC hospitals and dispensaries (through UPSC CMSE-2025 list)',
+  org:'Employees’ State Insurance Corporation', orgHi:'कर्मचारी राज्य बीमा निगम',
+  applyStart:'2026-12-08', applyEnd:'2027-02-01',
+  vacancies:871, vacNote:'SC 129, ST 49, OBC 143, EWS 74, UR 438 (बैकलॉग सहित)', vacNoteEn:'SC 129, ST 49, OBC 143, EWS 74, UR 438 (incl. backlog)',
+  quals:['mbbs'], qualNote:'MBBS और अनिवार्य रोटेटिंग इंटर्नशिप। सिर्फ़ वही जिनका नाम UPSC CMSE-2025 की Pratibha Setu सूची में है।',
+  qualNoteEn:'MBBS plus compulsory rotating internship. Only candidates on the UPSC CMSE-2025 Pratibha Setu list can apply.',
+  ageMin:21, ageMax:35, ageAsOn:'2025-08-01', ageNote:'ESIC/सरकारी कर्मचारियों को 5 साल तक की छूट; SC/ST/OBC/PwBD को नियमानुसार',
+  ageNoteEn:'Up to 5 years for ESIC/government employees; SC/ST/OBC/PwBD as per rules',
+  fee:{gen:0, obc:0, ews:0, sc:0, st:0, pwbd:0}, feeNote:'नोटिस में कोई आवेदन शुल्क नहीं।',
+  feeNoteEn:'No application fee in the notice.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-12-08'},
+    {hi:'आख़िरी तारीख़ (स्पीड पोस्ट से)', en:'Last date (by speed post)', d:'2027-02-01'},
+    {hi:'मेरिट लिस्ट', en:'Merit list', txtHi:'CMSE-2025 के नंबरों से', txtEn:'From CMSE-2025 marks'}
+  ],
+  link:'https://esic.gov.in/',
+  source:'https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Recruitment_of_Insurance_Medical_Officers_Grade_II_IMO_Gr_II_in_ESI_Corporation_quot_and_quot_Details_of_candidates_of_Combined_Medical_Services_Examination_2025_on_the_PRATIBHA_Setu_portal_of_UPSC_1796709134.pdf',
+  sourceLabel:'ESIC IMO Gr-II advertisement, 03 Dec 2026 (PDF)',
+  noteHi:'यह ऑनलाइन फ़ॉर्म नहीं है — भरा हुआ फ़ॉर्म स्पीड पोस्ट से भेजना है। शर्त: UPSC CMSE-2025 की सूची में नाम होना।',
+  noteEn:'This is not an online form — the filled form goes by speed post. Condition: your name must be on the UPSC CMSE-2025 list.'
+},
+{
+  id:'upsc-advt16', cat:'upsc', phase:'apply',
+  name:'UPSC Advt 16/2026 — JSO & Veterinary Officer', hi:'यूपीएससी विज्ञापन 16/2026 — जेएसओ और वेटरनरी ऑफ़िसर',
+  full:'Junior Scientific Officer (Psychology) and Veterinary Officer, Advertisement No. 16/2026',
+  org:'Union Public Service Commission', orgHi:'संघ लोक सेवा आयोग',
+  applyStart:'2027-01-14', applyEnd:'2027-02-03',
+  vacancies:17, vacNote:'JSO (Psychology) 3 पद रेलवे बोर्ड में, वेटरनरी ऑफ़िसर 14 पद दिल्ली सरकार में',
+  vacNoteEn:'3 JSO (Psychology) posts in Railway Board, 14 Veterinary Officer posts in Delhi government',
+  quals:['pg','mbbs'], qualNote:'JSO: मनोविज्ञान में परास्नातक + 2 साल का अनुभव। VO: मान्य वेटरनरी डिग्री + स्टेट वेटरनरी काउंसिल रजिस्ट्रेशन।',
+  qualNoteEn:'JSO: Master’s in Psychology plus 2 years experience. VO: recognised veterinary degree plus state council registration.',
+  ageMin:21, ageMax:30, ageAsOn:'2027-02-03', ageNote:'JSO 30 साल, वेटरनरी ऑफ़िसर 35 (UR/EWS) और 40 (SC); PwBD को 10 साल अतिरिक्त',
+  ageNoteEn:'JSO 30 years; Veterinary Officer 35 (UR/EWS) and 40 (SC); PwBD get 10 more years',
+  fee:{gen:25, obc:25, ews:25, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'सिर्फ़ ₹25। SC/ST/PwBD/महिला के लिए कोई फ़ीस नहीं।',
+  feeNoteEn:'Only ₹25. No fee for SC/ST/PwBD/women.',
+  stages:[
+    {hi:'विज्ञापन जारी', en:'Advertisement out', d:'2026-12-26'},
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2027-01-14'},
+    {hi:'आख़िरी तारीख़ (शाम 6 बजे)', en:'Last date (6 pm)', d:'2027-02-03'},
+    {hi:'इंटरव्यू', en:'Interview', txtHi:'तारीख़ अलग से बताई जाएगी', txtEn:'Will be intimated separately'}
+  ],
+  link:'https://upsconline.nic.in/',
+  source:'https://wpmedia.prabhatkhabar.com/uploads/2026/12/26/1798264433679/upsc-notification-83b18e.pdf',
+  sourceLabel:'UPSC Advertisement No. 16/2026 (PDF)',
+  noteHi:'यह सिविल सर्विसेज़ नहीं है — यह UPSC की सीधी भर्ती है, इंटरव्यू से चयन। फ़ीस सिर्फ़ ₹25।',
+  noteEn:'This is not Civil Services — it is a UPSC direct recruitment, selected by interview. Fee is only ₹25.'
+},
+{
+  id:'sebi-a', cat:'reg', phase:'apply',
+  name:'SEBI Officer Grade A (Assistant Manager)', hi:'सेबी ऑफ़िसर ग्रेड A',
+  full:'Officer Grade A (Assistant Manager) — General, Legal, IT, Research, Official Language, Engineering streams',
+  org:'Securities and Exchange Board of India', orgHi:'भारतीय प्रतिभूति और विनिमय बोर्ड',
+  applyStart:'2027-01-29', applyEnd:null,
+  vacancies:184, vacNote:'7 स्ट्रीम में बँटे हुए', vacNoteEn:'Split across 7 streams',
+  quals:['grad','btech','llb','pg'], qualNote:'स्ट्रीम के हिसाब से स्नातक/इंजीनियरिंग/लॉ/रिसर्च डिग्री',
+  qualNoteEn:'Graduation, engineering, law or research degree depending on the stream',
+  ageMin:21, ageMax:30, ageAsOn:'2026-12-31', ageNote:'30 साल से ज़्यादा नहीं; OBC 3 साल, SC/ST 5 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'Not above 30; OBC 3 years, SC/ST 5 years, PwBD 10 years relaxation',
+  fee:{gen:1000, obc:1000, ews:1000, sc:100, st:100, pwbd:100},
+  feeNote:'₹1,000 + टैक्स; SC/ST/PwBD ₹100 + टैक्स।',
+  feeNoteEn:'₹1,000 plus taxes; SC/ST/PwBD ₹100 plus taxes.',
+  stages:[
+    {hi:'शॉर्ट नोटिस', en:'Short notice', d:'2026-12-23'},
+    {hi:'पूरा विज्ञापन और आवेदन शुरू', en:'Detailed notice, applications open', d:'2027-01-29'},
+    {hi:'Phase-I परीक्षा', en:'Phase-I exam', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'},
+    {hi:'Phase-II और इंटरव्यू', en:'Phase-II and interview', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'}
+  ],
+  link:'https://www.sebi.gov.in/careers.html',
+  source:'https://www.practicemock.com/blog/sebi-grade-a-notification/',
+  sourceLabel:'SEBI advance notice 23 Dec 2026 (vacancies, age, fee)',
+  noteHi:'23 दिसम्बर को सिर्फ़ शॉर्ट नोटिस आया है। पूरा विज्ञापन और आवेदन लिंक 29 जनवरी 2027 से — तब तक फ़ॉर्म नहीं खुलेगा।',
+  noteEn:'Only a short notice is out (23 Dec). The detailed notice and the application link open on 29 Jan 2027 — the form is not live before that.'
+},
+{
+  id:'icg-ac', cat:'def', phase:'apply',
+  name:'Indian Coast Guard Assistant Commandant', hi:'भारतीय तटरक्षक असिस्टेंट कमांडेंट',
+  full:'Assistant Commandant, 2028 course — General Duty and Technical, Permanent and Short Service',
+  org:'Indian Coast Guard', orgHi:'भारतीय तटरक्षक बल',
+  applyStart:'2026-12-21', applyEnd:'2027-01-03',
+  vacancies:170, vacNote:'जनरल ड्यूटी 140 (परमानेंट 98 + SSC 42), टेक्निकल 30', vacNoteEn:'General Duty 140 (98 permanent + 42 SSC), Technical 30',
+  quals:['grad','btech'], qualNote:'GD: स्नातक + 12वीं में गणित और फ़िज़िक्स। टेक्निकल: संबंधित ब्रांच में इंजीनियरिंग डिग्री।',
+  qualNoteEn:'GD: graduation with Maths and Physics at Class 12. Technical: engineering degree in a listed branch.',
+  ageMin:21, ageMax:25, ageAsOn:'2027-07-01', ageNote:'जन्म 02-07-2002 से 01-07-2006 के बीच',
+  ageNoteEn:'Born between 02-07-2002 and 01-07-2006',
+  fee:{gen:550, obc:550, ews:550, sc:0, st:0, pwbd:0},
+  feeNote:'SC/ST के लिए कोई फ़ीस नहीं।',
+  feeNoteEn:'No fee for SC/ST.',
+  stages:[
+    {hi:'आवेदन शुरू (तकनीकी देरी के बाद)', en:'Applications open (after a technical delay)', d:'2026-12-21'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-01-03'},
+    {hi:'CGCAT परीक्षा', en:'CGCAT exam', d:'2027-01-16', t:true},
+    {hi:'PSB और FSB', en:'PSB and FSB', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'}
+  ],
+  link:'https://joinindiancoastguard.cdac.in/',
+  source:'https://www.educationtimes.com/news-indian-coast-guard-assistant-commandant-recruitment-2026-registration-begins-for-170-vacancies-check-eligibility-dates-and-steps-to-apply/articleshow/136941919.cms',
+  sourceLabel:'Indian Coast Guard AC 2028 course (registration from 21 Dec 2026)',
+  noteHi:'आवेदन 14 दिसम्बर से खुलने थे, तकनीकी दिक्कत से 21 दिसम्बर को खुले और आख़िरी तारीख़ 3 जनवरी 2027 हो गई। CGCAT 16 जनवरी को।',
+  noteEn:'Applications were to open on 14 Dec; after a technical delay they opened on 21 Dec and the last date moved to 3 Jan 2027. CGCAT on 16 Jan.'
+},
+{
+  id:'sbi-sco-37', cat:'bank', phase:'apply',
+  name:'SBI Specialist Cadre Officer (CRPD/SCO/2026-27/37)', hi:'एसबीआई स्पेशलिस्ट कैडर ऑफ़िसर',
+  full:'Market Research Analyst and Process Analyst on fixed term engagement',
+  org:'State Bank of India', orgHi:'भारतीय स्टेट बैंक',
+  applyStart:'2026-12-22', applyEnd:'2027-01-11',
+  vacancies:4, vacNote:'मार्केट रिसर्च एनालिस्ट और प्रोसेस एनालिस्ट', vacNoteEn:'Market Research Analyst and Process Analyst',
+  quals:['pg'], qualNote:'MBA/PGDM/PGDBM (मार्केटिंग या ऑपरेशन्स से जुड़ी स्पेशलाइज़ेशन)',
+  qualNoteEn:'MBA/PGDM/PGDBM with a marketing or operations specialisation',
+  ageMin:null, ageMax:null, ageAsOn:'',
+  ageNote:'आयु-सीमा और अनुभव विज्ञापन में दिए गए हैं — फ़ॉर्म भरने से पहले PDF देखें',
+  ageNoteEn:'Age band and experience are in the advertisement PDF — read it before applying',
+  fee:null, feeNote:'फ़ीस का ज़िक्र फ़िलहाल साइट पर नहीं — आवेदन लिंक पर दिखेगी।',
+  feeNoteEn:'The fee is not shown on the listing — it appears on the application link.',
+  stages:[
+    {hi:'आवेदन शुरू', en:'Applications open', d:'2026-12-22'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-01-11'},
+    {hi:'शॉर्टलिस्टिंग और इंटरव्यू', en:'Shortlisting and interview', txtHi:'तारीख़ बाद में', txtEn:'Date to be announced'}
+  ],
+  link:'https://sbi.co.in/web/careers/current-openings',
+  source:'https://sbi.co.in/web/careers/current-openings',
+  sourceLabel:'SBI current openings page (22 Dec 2026)',
+  noteHi:'सिर्फ़ 4 पद — फ़िक्स्ड टर्म कॉन्ट्रैक्ट पर स्पेशलिस्ट अफ़सर। स्नातक के बाद MBA वालों के लिए।',
+  noteEn:'Only 4 posts — specialist officers on fixed term contract, for MBA holders.'
+},
+
+/* ================= EXAM STAGE / ANNOUNCED ================= */
+{
+  id:'ssc-cgl-2026', cat:'ssc', phase:'exam',
+  name:'SSC CGL 2026', hi:'एसएससी सीजीएल 2026',
+  full:'Combined Graduate Level Examination, 2026',
+  org:'Staff Selection Commission', orgHi:'कर्मचारी चयन आयोग',
+  applyStart:'2026-05-21', applyEnd:'2026-06-22',
+  vacancies:12256, vacNote:'नोटिस में करीब 12,256 — बदल सकते हैं', vacNoteEn:'About 12,256 in the notice — subject to change',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक। कुछ पदों के लिए खास डिग्री (जैसे JSO के लिए सांख्यिकी)।',
+  qualNoteEn:'Bachelor’s degree in any discipline; some posts need a specific degree (statistics for JSO).',
+  ageMin:18, ageMax:32, ageAsOn:'', ageNote:'पद के हिसाब से 18–27, 18–30 या 18–32; OBC 3 साल, SC/ST 5 साल की छूट',
+  ageNoteEn:'18–27, 18–30 or 18–32 depending on the post; OBC 3 years, SC/ST 5 years relaxation',
+  fee:{gen:100, obc:100, ews:100, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'SC/ST/PwBD/Ex-SM/महिला के लिए कोई फ़ीस नहीं। सुधार शुल्क ₹200 (पहली बार), ₹500 (दूसरी बार)।',
+  feeNoteEn:'No fee for SC/ST/PwBD/Ex-SM/women. Correction charge ₹200 (first time), ₹500 (second).',
+  stages:[
+    {hi:'नोटिस जारी', en:'Notice out', d:'2026-05-21'},
+    {hi:'आवेदन बंद', en:'Applications closed', d:'2026-06-22'},
+    {hi:'Tier-I परीक्षा', en:'Tier-I exam', d:'2026-10-28'},
+    {hi:'Tier-I उत्तर कुंजी', en:'Tier-I answer key', d:'2026-11-04'},
+    {hi:'Tier-I रिज़ल्ट', en:'Tier-I result', txtHi:'अभी घोषित नहीं', txtEn:'Not declared yet'},
+    {hi:'Tier-II परीक्षा', en:'Tier-II exam', txtHi:'तारीख़ घोषित नहीं (नोटिस में दिसम्बर 2026 tentative था)', txtEn:'No date yet (the notice had December 2026 as tentative)'}
+  ],
+  link:'https://ssc.gov.in/',
+  source:'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf',
+  sourceLabel:'SSC CGL 2026 notice, 21 May 2026 (PDF)',
+  cutoff:{
+    noteHi:'SSC CGL 2025 Tier-I का आधिकारिक कटऑफ़ (List-3, JSO और SI के अलावा सभी पद), 200 में से। 14 जनवरी 2026 के सुधार-पत्र के मुताबिक।',
+    noteEn:'Official SSC CGL 2025 Tier-I cutoff (List-3, all posts other than JSO and SI), out of 200. As corrected on 14 Jan 2026.',
+    rows:[
+      {cycle:'2025 · Tier-I', outOf:200, ur:136.40215, ews:127.41630, obc:130.36617, sc:115.02843, st:106.38576}
+    ]
+  },
+  noteHi:'Tier-I 30 सितम्बर से 28 अक्टूबर 2026 तक हो गया, उत्तर कुंजी 4 नवम्बर को आई। अब Tier-I रिज़ल्ट का इंतज़ार — उसके बाद ही Tier-II की तारीख़ और एडमिट कार्ड आएगा।',
+  noteEn:'Tier-I was held from 30 Sep to 28 Oct 2026 and the answer key came on 4 Nov. The Tier-I result is pending; only after that will Tier-II get a date and admit card.'
+},
+{
+  id:'ssc-gd-2027', cat:'ssc', phase:'announced',
+  name:'SSC GD Constable 2027', hi:'एसएससी जीडी कांस्टेबल 2027',
+  full:'Constable (GD) in CAPFs and SSF, and Rifleman (GD) in Assam Rifles Examination, 2027',
+  org:'Staff Selection Commission', orgHi:'कर्मचारी चयन आयोग',
+  applyStart:null, applyEnd:null,
+  vacancies:null, vacNote:'2027 का नोटिस आने पर तय होगा', vacNoteEn:'Will be fixed when the 2027 notice is out',
+  quals:['10'], qualNote:'10वीं पास (पिछले चक्र में यही शर्त थी)', qualNoteEn:'Class 10 pass (the condition in the last cycle)',
+  ageMin:18, ageMax:23, ageAsOn:'', ageNote:'पिछले चक्र में 18–23 साल; 2027 का नोटिस अपनी तारीख़ तय करेगा',
+  ageNoteEn:'18–23 in the last cycle; the 2027 notice will fix its own cut-off date',
+  fee:{gen:100, obc:100, ews:100, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'पिछले चक्र में ₹100; महिला/SC/ST/Ex-SM छूट।',
+  feeNoteEn:'₹100 in the last cycle; women/SC/ST/Ex-SM exempt.',
+  stages:[
+    {hi:'2027 का नोटिस', en:'2027 notice', txtHi:'अभी आया नहीं', txtEn:'Not out yet'},
+    {hi:'CBE (SSC कैलेंडर के मुताबिक)', en:'CBE (per the SSC calendar)', txtHi:'जनवरी – मार्च 2027', txtEn:'January – March 2027'}
+  ],
+  link:'https://ssc.gov.in/',
+  source:'https://ssc.gov.in/for-candidates/examination-calendar',
+  sourceLabel:'SSC tentative calendar 2026-27',
+  noteHi:'SSC के कैलेंडर में 2027 की परीक्षा जनवरी–मार्च 2027 है, लेकिन नोटिस अभी नहीं आया। नोटिस आते ही इस ऐप में तारीख़ें जुड़ जाएँगी।',
+  noteEn:'The SSC calendar places the 2027 exam in January–March 2027, but the notice is not out yet. Its dates get added here once it is.'
+},
+{
+  id:'upsc-cse-2027', cat:'upsc', phase:'announced',
+  name:'UPSC Civil Services 2027', hi:'यूपीएससी सिविल सर्विसेज़ 2027',
+  full:'Civil Services (Preliminary) Examination, 2027 and Indian Forest Service (Preliminary), 2027',
+  org:'Union Public Service Commission', orgHi:'संघ लोक सेवा आयोग',
+  applyStart:'2027-01-13', applyEnd:'2027-02-02',
+  vacancies:null, vacNote:'विज्ञापन में तय होंगे', vacNoteEn:'Fixed in the notification',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक (अंतिम वर्ष के छात्र भी आवेदन कर सकते हैं)',
+  qualNoteEn:'Bachelor’s degree in any discipline (final-year students may apply)',
+  ageMin:21, ageMax:32, ageAsOn:'2027-08-01', ageNote:'21–32 साल; OBC 3 साल, SC/ST 5 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'21–32 years; OBC 3 years, SC/ST 5 years, PwBD 10 years relaxation',
+  fee:{gen:100, obc:100, ews:100, sc:0, st:0, pwbd:0, female:0},
+  feeNote:'पिछले चक्र में ₹100; SC/ST/PwBD/महिला के लिए शून्य। इस चक्र का नोटिस फ़ीस की पुष्टि करेगा।',
+  feeNoteEn:'₹100 in the last cycle; nil for SC/ST/PwBD/women. This cycle’s notice confirms the fee.',
+  stages:[
+    {hi:'नोटिफ़िकेशन', en:'Notification', d:'2027-01-13'},
+    {hi:'आख़िरी तारीख़', en:'Last date', d:'2027-02-02'},
+    {hi:'प्री परीक्षा', en:'Prelims', d:'2027-05-23'},
+    {hi:'मेन्स परीक्षा', en:'Mains', d:'2027-08-20'}
+  ],
+  link:'https://www.upsc.gov.in/examination-calendar/',
+  source:'https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf',
+  sourceLabel:'UPSC Programme of Examinations 2027 (PDF)',
+  noteHi:'UPSC के 2027 कैलेंडर के मुताबिक नोटिफ़िकेशन 13 जनवरी, आवेदन 2 फ़रवरी तक, प्री 23 मई 2027 को।',
+  noteEn:'Per UPSC’s 2027 calendar: notification on 13 Jan, applications till 2 Feb, prelims on 23 May 2027.'
+},
+{
+  id:'ibps-po-16', cat:'bank', phase:'exam',
+  name:'IBPS PO/MT-XVI', hi:'आईबीपीएस पीओ XVI',
+  full:'Common Recruitment Process for Probationary Officers / Management Trainees in participating banks (vacancies of 2027-28)',
+  org:'Institute of Banking Personnel Selection', orgHi:'बैंकिंग कार्मिक चयन संस्थान',
+  applyStart:'2026-07-01', applyEnd:'2026-07-21',
+  vacancies:null, vacNote:'बैंक-वार पद नोटिस के Annexure-I में', vacNoteEn:'Bank-wise vacancies are in Annexure-I of the notice',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक', qualNoteEn:'Bachelor’s degree in any discipline',
+  ageMin:20, ageMax:30, ageAsOn:'', ageNote:'इस चक्र के नोटिस में 20–30 साल; OBC 3 साल, SC/ST 5 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'20–30 years in this cycle’s notice; OBC 3 years, SC/ST 5 years, PwBD 10 years relaxation',
+  fee:{gen:850, obc:850, ews:850, sc:175, st:175, pwbd:175},
+  feeNote:'इस चक्र का नोटिस देखें — पिछले चक्र में ₹850 और SC/ST/PwBD के लिए ₹175 था।',
+  feeNoteEn:'Check this cycle’s notice — the last cycle charged ₹850, and ₹175 for SC/ST/PwBD.',
+  stages:[
+    {hi:'रजिस्ट्रेशन बंद', en:'Registration closed', d:'2026-07-21'},
+    {hi:'प्री परीक्षा', en:'Prelims', d:'2026-08-23'},
+    {hi:'मेन्स परीक्षा', en:'Mains', d:'2026-10-01'},
+    {hi:'इंटरव्यू', en:'Interview', txtHi:'नवम्बर – दिसम्बर 2026', txtEn:'November – December 2026'},
+    {hi:'प्रोविज़नल अलॉटमेंट', en:'Provisional allotment', txtHi:'जनवरी 2027', txtEn:'January 2027'}
+  ],
+  link:'https://www.ibps.in/index.php/crp-po-mts-xvi/',
+  source:'https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf',
+  sourceLabel:'IBPS CRP PO/MT-XVI notification (PDF)',
+  cutoff:{
+    noteHi:'IBPS PO प्री परीक्षा के कटऑफ़, 100 में से। 2023 से 2026 तक की सीरीज़ IBPS के रिज़ल्ट नोटिस से; नवीनतम आँकड़ा संकलित है, इसलिए आधिकारिक PDF से मिला लें।',
+    noteEn:'IBPS PO prelims cutoffs out of 100. The 2023–2026 series comes from IBPS result notices; the newest figure is compiled, so cross-check the official PDF.',
+    rows:[
+      {cycle:'2026 · Prelims (XVI)', outOf:100, ur:49.68, ews:49.68, obc:49.68, sc:46.93, st:40.72},
+      {cycle:'2025 · Prelims (XV)', outOf:100, ur:49.21, ews:49.21, obc:49.21, sc:45.96, st:40.96},
+      {cycle:'2024 · Prelims (XIV)', outOf:100, ur:48.50, ews:48.50, obc:48.50, sc:48.00, st:41.00},
+      {cycle:'2023 · Prelims (XIII)', outOf:100, ur:54.25, ews:54.25, obc:54.25, sc:49.50, st:43.00}
+    ]
+  },
+  noteHi:'इस चक्र का रजिस्ट्रेशन जुलाई 2026 में बंद हो गया। अब इंटरव्यू और जनवरी 2027 के प्रोविज़नल अलॉटमेंट का इंतज़ार। अगला चक्र (XVII) अगले साल आएगा।',
+  noteEn:'Registration for this cycle closed in July 2026. Interviews and the January 2027 provisional allotment are next; the XVII cycle comes next year.'
+},
+{
+  id:'ibps-csa-16', cat:'bank', phase:'exam',
+  name:'IBPS Clerk (CSA-XVI)', hi:'आईबीपीएस क्लर्क (सीएसए XVI)',
+  full:'Common Recruitment Process for Customer Service Associates in participating banks (vacancies of 2027-28)',
+  org:'Institute of Banking Personnel Selection', orgHi:'बैंकिंग कार्मिक चयन संस्थान',
+  applyStart:'2026-08-01', applyEnd:'2026-08-21',
+  vacancies:null, vacNote:'राज्य-वार पद नोटिस के Annexure-I में', vacNoteEn:'State-wise vacancies are in Annexure-I of the notice',
+  quals:['grad'], qualNote:'किसी भी विषय में स्नातक', qualNoteEn:'Bachelor’s degree in any discipline',
+  ageMin:20, ageMax:28, ageAsOn:'', ageNote:'इस चक्र के नोटिस में 20–28 साल; OBC 3 साल, SC/ST 5 साल, PwBD 10 साल की छूट',
+  ageNoteEn:'20–28 years in this cycle’s notice; OBC 3 years, SC/ST 5 years, PwBD 10 years relaxation',
+  fee:{gen:850, obc:850, ews:850, sc:175, st:175, pwbd:175},
+  feeNote:'पिछले चक्र में ₹850 और SC/ST/PwBD के लिए ₹175 — इस चक्र का नोटिस देख लें।',
+  feeNoteEn:'₹850 in the last cycle and ₹175 for SC/ST/PwBD — check this cycle’s notice.',
+  stages:[
+    {hi:'रजिस्ट्रेशन बंद', en:'Registration closed', d:'2026-08-21'},
+    {hi:'प्री परीक्षा', en:'Prelims', d:'2026-10-01'},
+    {hi:'मेन्स कॉल लेटर', en:'Mains call letter', d:'2026-12-19'},
+    {hi:'मेन्स परीक्षा', en:'Mains', txtHi:'दिसम्बर 2026', txtEn:'December 2026'},
+    {hi:'प्रोविज़नल अलॉटमेंट', en:'Provisional allotment', txtHi:'मार्च 2027', txtEn:'March 2027'}
+  ],
+  link:'https://www.ibps.in/index.php/clerical-cadre-xvi/',
+  source:'https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf',
+  sourceLabel:'IBPS CRP CSA-XVI notification (PDF)',
+  noteHi:'क्लर्क का मेन्स इसी दिसम्बर में है और कॉल लेटर 19 दिसम्बर को आ गया। अलॉटमेंट मार्च 2027 में।',
+  noteEn:'The clerk mains is this December and call letters came out on 19 Dec. Allotment follows in March 2027.'
+},
+{
+  id:'rbi-grade-b', cat:'reg', phase:'announced',
+  name:'RBI Grade B Officer 2027', hi:'आरबीआई ग्रेड बी ऑफ़िसर 2027',
+  full:'Officers in Grade ‘B’ (Direct Recruitment) — General, DEPR and DSIM',
+  org:'Reserve Bank of India', orgHi:'भारतीय रिज़र्व बैंक',
+  applyStart:null, applyEnd:null,
+  vacancies:null, vacNote:'विज्ञापन में तय होंगे', vacNoteEn:'Fixed in the notification',
+  quals:['grad','pg'], qualNote:'स्नातक (General स्ट्रीम); DEPR/DSIM के लिए परास्नातक',
+  qualNoteEn:'Graduation for the General stream; a post graduate degree for DEPR/DSIM',
+  ageMin:21, ageMax:30, ageAsOn:'', ageNote:'पिछले चक्रों में 21–30 साल; 2027 का विज्ञापन पुष्टि करेगा',
+  ageNoteEn:'21–30 years in past cycles; the 2027 advertisement will confirm',
+  fee:null, feeNote:'विज्ञापन आने पर तय होगी।',
+  feeNoteEn:'Fixed when the advertisement is out.',
+  stages:[
+    {hi:'नोटिफ़िकेशन', en:'Notification', txtHi:'फ़रवरी 2027 (RBI कैलेंडर)', txtEn:'February 2027 (RBI calendar)'},
+    {hi:'Phase-I परीक्षा', en:'Phase-I exam', txtHi:'अप्रैल 2027', txtEn:'April 2027'},
+    {hi:'Phase-II परीक्षा', en:'Phase-II exam', txtHi:'मई – जून 2027', txtEn:'May – June 2027'}
+  ],
+  link:'https://opportunities.rbi.org.in/',
+  source:'https://opportunities.rbi.org.in/downloads/Class_I_(Officers)_Annual_Recruitment_Calendar_2027.pdf',
+  sourceLabel:'RBI Annual Recruitment Calendar for Class I posts, panel year 2027 (PDF)',
+  noteHi:'RBI के 22 अक्टूबर 2026 के कैलेंडर के मुताबिक Grade B का नोटिफ़िकेशन फ़रवरी 2027, Phase-I अप्रैल 2027, Phase-II मई–जून 2027। यह महीना भर का इशारा है, तारीख़ नहीं।',
+  noteEn:'Per RBI’s calendar of 22 Oct 2026: Grade B notification in February 2027, Phase-I in April 2027, Phase-II in May–June 2027. These are indicative months, not dates.'
+}
+];
+
+/* ============================================================
+   state + storage
+   ============================================================ */
+const LS_KEY = 'naukriRadar.v1';
+const DEFAULT_STATE = {
+  lang:'hi',
+  filterCat:'all',
+  filterStatus:'all',
+  profile:{qual:'grad', age:24, cat:'UR', gender:'m', pwbd:false},
+  saved:[],
+  notes:{}
+};
+let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      state = Object.assign(state, p);
+      state.profile = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.profile)), p.profile || {});
+      if(!Array.isArray(state.saved)) state.saved = [];
+      if(typeof state.notes !== 'object' || !state.notes) state.notes = {};
+    }
+  }catch(e){ /* storage blocked: run with defaults */ }
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ============================================================
+   small helpers
+   ============================================================ */
+const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function t(k, vars){
+  const d = I18N[state.lang] || I18N.hi;
+  let s = (d[k] !== undefined ? d[k] : (I18N.hi[k] !== undefined ? I18N.hi[k] : k));
+  if(vars) Object.keys(vars).forEach(v => { s = s.replace(new RegExp('\\{'+v+'\\}','g'), vars[v]); });
+  return s;
+}
+function tx(hi, en){ return state.lang === 'hi' ? hi : (en || hi); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function startOfToday(){ const d = new Date(); d.setHours(0,0,0,0); return d; }
+function parseISO(iso){
+  if(!iso) return new Date(0);
+  if(/^\d{2}-\d{2}-\d{4}$/.test(iso)){ const [d,m,y] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+  const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d);
+}
+function daysUntil(iso){ return Math.round((parseISO(iso) - startOfToday()) / 86400000); }
+function fmt(iso){
+  if(!iso) return '—';
+  const d = parseISO(iso);
+  return state.lang === 'hi'
+    ? d.getDate() + ' ' + MONTHS_HI[d.getMonth()] + ' ' + d.getFullYear()
+    : d.getDate() + ' ' + MONTHS_EN[d.getMonth()] + ' ' + d.getFullYear();
+}
+function fmtShort(iso){
+  if(!iso) return '—';
+  const d = parseISO(iso);
+  return d.getDate() + ' ' + (state.lang === 'hi' ? MONTHS_HI[d.getMonth()].slice(0,3) : MONTHS_EN[d.getMonth()]) + ' ' + d.getFullYear();
+}
+function money(n){
+  if(n === 0) return t('free');
+  if(n === null || n === undefined) return '—';
+  const s = String(n);
+  if(s.length <= 3) return '₹' + s;
+  const last3 = s.slice(-3), rest = s.slice(0, -3);
+  return '₹' + rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
+}
+function catOf(id){ return CATS.find(c => c.id === id) || CATS[0]; }
+function catName(c){ return state.lang === 'hi' ? c.hi : c.en; }
+function todayLong(){
+  const d = startOfToday();
+  return d.getDate() + ' ' + (state.lang === 'hi' ? MONTHS_HI[d.getMonth()] : MONTHS_EN[d.getMonth()]) + ' ' + d.getFullYear();
+}
+
+/* ============================================================
+   exam status
+   ============================================================ */
+function badgeFor(ex){
+  if(ex.phase === 'apply'){
+    if(ex.applyStart && daysUntil(ex.applyStart) > 0){
+      return {cls:'b-soon2', txt: t('apply_from', {d: fmtShort(ex.applyStart)})};
+    }
+    if(ex.applyEnd){
+      const d = daysUntil(ex.applyEnd);
+      if(d < 0) return {cls:'b-exam', txt: t('closed')};
+      if(d === 0) return {cls:'b-last', txt: t('day_left')};
+      if(d === 1) return {cls:'b-last', txt: t('tomorrow')};
+      if(d <= 7) return {cls:'b-soon', txt: t('days_left', {n:d})};
+      return {cls:'b-open', txt: t('open_now')};
+    }
+    return {cls:'b-soon2', txt: t('notice_awaited')};
+  }
+  if(ex.phase === 'exam') return {cls:'b-exam', txt: t('exam_stage')};
+  return {cls:'b-soon2', txt: t('notice_awaited')};
+}
+function groupOf(ex){
+  if(ex.phase === 'apply'){
+    if(ex.applyStart && daysUntil(ex.applyStart) > 0) return 'later';
+    return 'open';
+  }
+  return ex.phase;
+}
+function nextStage(ex){
+  const dated = ex.stages.filter(s => s.d && daysUntil(s.d) >= 0).sort((a,b) => parseISO(a.d) - parseISO(b.d));
+  const after = dated.filter(s => s.d !== ex.applyEnd);
+  return after[0] || dated[0] || null;
+}
+function sortExams(list){
+  const rank = {open:0, later:1, exam:2, announced:3};
+  return list.slice().sort((a,b) => {
+    const ga = rank[groupOf(a)], gb = rank[groupOf(b)];
+    if(ga !== gb) return ga - gb;
+    if(ga === 0) return parseISO(a.applyEnd) - parseISO(b.applyEnd);
+    if(ga === 1) return parseISO(a.applyStart) - parseISO(b.applyStart);
+    const na = nextStage(a), nb = nextStage(b);
+    const ta = na ? parseISO(na.d) : new Date(2099,0,1);
+    const tb = nb ? parseISO(nb.d) : new Date(2099,0,1);
+    return ta - tb;
+  });
+}
+function lastDateText(ex){
+  if(!ex.applyEnd) return ex.applyStart ? t('apply_from', {d: fmtShort(ex.applyStart)}) : '—';
+  const d = daysUntil(ex.applyEnd);
+  if(d < 0) return fmtShort(ex.applyEnd);
+  return fmtShort(ex.applyEnd);
+}
+
+/* ============================================================
+   eligibility
+   ============================================================ */
+const QUAL_LIST = ['10','12','iti','diploma','grad','btech','pg','mbbs','ca','llb'];
+const IMPLIES = {
+  '10':[], '12':['10'], 'iti':['10'], 'diploma':['12','10'],
+  'grad':['12','10'], 'btech':['grad','12','10'], 'pg':['grad','12','10'],
+  'mbbs':['grad','12','10'], 'ca':['grad','12','10'], 'llb':['grad','12','10']
+};
+const CAT_RELAX = {UR:0, EWS:0, OBC:3, SC:5, ST:5};
+
+function qualClosure(q){ const s = new Set([q]); (IMPLIES[q] || []).forEach(x => s.add(x)); return s; }
+
+function judge(ex){
+  const p = state.profile;
+  const cl = qualClosure(p.qual);
+  const qualOk = ex.quals.some(q => cl.has(q));
+  const relax = (CAT_RELAX[p.cat] || 0) + (p.pwbd ? 10 : 0);
+  let ageState = 'unknown', eff = null;
+  if(ex.ageMin !== null && ex.ageMax !== null && ex.ageMin !== undefined && ex.ageMax !== undefined){
+    // age relaxation raises only the upper limit; the lower limit is the candidate's real age
+    eff = p.age - relax;
+    ageState = (p.age >= ex.ageMin && eff <= ex.ageMax) ? 'ok' : 'bad';
+  }
+  let result = 'no';
+  if(qualOk && ageState === 'ok') result = 'yes';
+  else if(qualOk && ageState === 'unknown') result = 'maybe';
+  return {qualOk, ageState, eff, relax, result};
+}
+
+/* ============================================================
+   icons
+   ============================================================ */
+const ICON = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 3v3.5M16 3v3.5M3 10h18"/><path d="M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.5 17 4 11.5"/><path d="M20 6.5v6"/></svg>',
+  bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3.8h12a1 1 0 0 1 1 1v15.4l-7-4.4-7 4.4V4.8a1 1 0 0 1 1-1Z"/></svg>',
+  bookmarkFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8h12a1 1 0 0 1 1 1v15.4l-7-4.4-7 4.4V4.8a1 1 0 0 1 1-1Z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12.5 5.5 6 12l6.5 6.5"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 5h10M7 9h10M12 9v10"/><path d="M8 13.5h8"/></svg>',
+  people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.4a3 3 0 0 1 0 5.6M17.5 14.8c1.8.6 2.8 2.1 3.2 4.2"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3.5V8h4.5M8.5 12.5h7M8.5 16h4.5"/></svg>',
+  radar:'<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="17" stroke="#fff" stroke-width="3" opacity=".45"/><circle cx="32" cy="32" r="9" stroke="#fff" stroke-width="3" opacity=".75"/><circle cx="32" cy="32" r="3.2" fill="#ffd166"/><path d="M32 32 L48 20" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></svg>',
+  wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9.5a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0M10 16.5a3.6 3.6 0 0 1 4 0"/><circle cx="12" cy="20" r=".9" fill="currentColor"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.5 17 4 11.5"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8.5v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>'
+};
+
+/* ============================================================
+   router
+   ============================================================ */
+function route(){
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  const parts = h.split('/');
+  if(parts[0] === 'exam' && parts[1]) return {name:'exam', id:parts[1]};
+  if(parts[0] === 'check') return {name:'check'};
+  if(parts[0] === 'saved') return {name:'saved'};
+  return {name:'calendar'};
+}
+
+/* ============================================================
+   chrome
+   ============================================================ */
+function header(){
+  const r = route();
+  const tab = (id, label) => '<a href="#/' + id + '" class="' + (r.name === id ? 'on' : '') + '">' + label + '</a>';
+  return '<header class="top"><div class="wrap top-in">'
+    + '<a class="brand" href="#/calendar"><span class="brand-mark">' + ICON.radar + '</span>'
+    + '<span class="brand-txt"><span class="brand-name">' + t('brand') + '</span>'
+    + '<span class="brand-sub">' + t('tagline') + '</span></span></a>'
+    + '<nav class="tabs">' + tab('calendar', t('nav_cal')) + tab('check', t('nav_check')) + tab('saved', t('nav_saved')) + '</nav>'
+    + '<div class="top-right">'
+    + '<span class="today-chip">' + t('today') + ' · ' + todayLong() + '</span>'
+    + '<div class="lang" role="group" aria-label="Language">'
+    + '<button data-act="lang" data-v="hi" aria-pressed="' + (state.lang === 'hi') + '">हिं</button>'
+    + '<button data-act="lang" data-v="en" aria-pressed="' + (state.lang === 'en') + '">EN</button>'
+    + '</div></div></div></header>';
+}
+function bottomNav(){
+  const r = route();
+  const item = (id, label, icon) => '<a href="#/' + id + '" class="' + (r.name === id ? 'on' : '') + '">' + icon + '<span>' + label + '</span></a>';
+  return '<nav class="bottom">'
+    + item('calendar', t('nav_cal'), ICON.cal)
+    + item('check', t('nav_check'), ICON.check)
+    + item('saved', t('nav_saved'), ICON.bookmark)
+    + '</nav>';
+}
+
+/* ============================================================
+   calendar
+   ============================================================ */
+function examCard(ex){
+  const c = catOf(ex.cat);
+  const b = badgeFor(ex);
+  const feeGen = ex.fee ? money(ex.fee.gen) : '—';
+  return '<a class="exam" href="#/exam/' + ex.id + '" style="--c:' + c.c + '">'
+    + '<div class="exam-top"><div><div class="exam-name">' + esc(tx(ex.name, ex.name)) + '</div>'
+    + '<div class="exam-org">' + esc(tx(ex.orgHi || ex.org, ex.org)) + '</div></div>'
+    + '<span class="badge ' + b.cls + '">' + b.txt + '</span></div>'
+    + '<div class="exam-hi">' + esc(tx(ex.hi, ex.full)) + '</div>'
+    + '<div class="exam-meta">'
+    + '<span>' + t('last_date') + ' <b>' + lastDateText(ex) + '</b></span>'
+    + (ex.vacancies ? '<span>' + t('posts') + ' <b>' + ex.vacancies.toLocaleString('en-IN') + '</b></span>' : '')
+    + (ex.fee ? '<span>' + t('fee') + ' <b>' + feeGen + '</b></span>' : '')
+    + '</div>'
+    + '<div class="exam-foot"><span class="cat-tag" style="--c:' + c.c + ';color:' + c.c + ';background:' + c.c + '14">' + catName(c) + '</span>'
+    + '<span class="pill">' + esc(tx(ex.quals.length ? qualShort(ex) : '', qualShort(ex))) + '</span>'
+    + '<span class="foot-right">' + t('see_details') + ' ' + ICON.arrow + '</span></div>'
+    + '</a>';
+}
+function qualShort(ex){
+  const map = {grad:'स्नातक', btech:'B.Tech', pg:'PG', mbbs:'MBBS', llb:'LLB', ca:'CA', iti:'ITI', '10':'10वीं', '12':'12वीं', diploma:'डिप्लोमा'};
+  const mapEn = {grad:'Graduate', btech:'B.Tech', pg:'PG', mbbs:'MBBS', llb:'LLB', ca:'CA', iti:'ITI', '10':'Class 10', '12':'Class 12', diploma:'Diploma'};
+  const m = state.lang === 'hi' ? map : mapEn;
+  return ex.quals.map(q => m[q] || q).slice(0,2).join(' / ');
+}
+
+function pageCalendar(){
+  const openNow = EXAMS.filter(ex => ex.phase === 'apply' && (!ex.applyStart || daysUntil(ex.applyStart) <= 0) && ex.applyEnd && daysUntil(ex.applyEnd) >= 0);
+  const soon = openNow.filter(ex => daysUntil(ex.applyEnd) <= 7);
+
+  let list = EXAMS.filter(ex => state.filterCat === 'all' || ex.cat === state.filterCat);
+  if(state.filterStatus === 'open') list = list.filter(ex => ex.phase === 'apply');
+  else if(state.filterStatus === 'soon') list = list.filter(ex => ex.phase === 'apply' && ex.applyEnd && daysUntil(ex.applyEnd) >= 0 && daysUntil(ex.applyEnd) <= 7);
+  else if(state.filterStatus === 'exam') list = list.filter(ex => ex.phase === 'exam');
+  else if(state.filterStatus === 'ann') list = list.filter(ex => ex.phase === 'announced');
+  list = sortExams(list);
+
+  const groups = [
+    {id:'open', title:t('open_apps')},
+    {id:'later', title: state.lang === 'hi' ? 'आवेदन जल्द खुलेंगे' : 'Opening soon'},
+    {id:'exam', title:t('exam_apps')},
+    {id:'announced', title:t('ann_apps')}
+  ];
+
+  let body = '';
+  groups.forEach(g => {
+    const items = list.filter(ex => groupOf(ex) === g.id);
+    if(!items.length) return;
+    body += '<h2 class="section-title">' + g.title + ' <span class="count">' + items.length + '</span></h2>'
+      + '<div class="list">' + items.map(examCard).join('') + '</div>';
+  });
+  if(!body){
+    body = '<div class="empty"><b>' + t('no_match') + '</b><p>' + t('no_match_p') + '</p></div>';
+  }
+
+  const catChips = '<div class="filters">'
+    + '<span class="flabel">' + t('cat_label') + '</span>'
+    + '<button class="chip ' + (state.filterCat === 'all' ? 'on' : '') + '" data-act="fcat" data-v="all">' + t('all_cat') + '</button>'
+    + CATS.map(c => '<button class="chip ' + (state.filterCat === c.id ? 'on' : '') + '" data-act="fcat" data-v="' + c.id + '">'
+        + '<span class="dot" style="background:' + c.c + '"></span>' + catName(c) + '</button>').join('')
+    + '</div>';
+
+  const statChips = '<div class="filters" style="padding-top:2px">'
+    + '<span class="flabel">' + t('stage') + '</span>'
+    + ['all','open','soon','exam','ann'].map(s => '<button class="chip ' + (state.filterStatus === s ? 'on' : '') + '" data-act="fstat" data-v="' + s + '">'
+        + t('f_' + s) + '</button>').join('')
+    + '</div>';
+
+  return '<div class="wrap"><div class="page">'
+    + '<h1 class="page-title">' + t('title_cal') + '</h1>'
+    + '<p class="page-sub">' + t('sub_cal') + '</p>'
+    + '<div class="stats">'
+    + '<div class="stat"><b>' + openNow.length + '</b><span>' + t('open_now') + '</span></div>'
+    + '<div class="stat urgent"><b>' + soon.length + '</b><span>' + t('closing7') + '</span></div>'
+    + '<div class="stat"><b>' + EXAMS.length + '</b><span>' + t('tracked') + '</span></div>'
+    + '</div>'
+    + catChips + statChips
+    + body
+    + '<div class="offline-note">' + ICON.wifi + '<div>' + t('offline') + '</div></div>'
+    + '<footer class="foot">' + t('foot') + '</footer>'
+    + '</div></div>';
+}
+
+/* ============================================================
+   exam detail
+   ============================================================ */
+function pageExam(id){
+  const ex = EXAMS.find(e => e.id === id);
+  if(!ex) return '<div class="wrap"><div class="page"><a class="back" href="#/calendar">' + ICON.back + ' ' + t('nav_cal') + '</a><div class="empty"><b>' + t('no_match') + '</b></div></div></div>';
+  const c = catOf(ex.cat);
+  const b = badgeFor(ex);
+  const isSaved = state.saved.indexOf(ex.id) >= 0;
+
+  /* key facts */
+  let kf = '';
+  kf += '<div class="kf"><span>' + t('last_date') + '</span><b>' + (ex.applyEnd ? fmt(ex.applyEnd) : '—') + '</b>'
+      + '<small>' + (ex.applyEnd ? (daysUntil(ex.applyEnd) >= 0 ? t('days_left', {n: daysUntil(ex.applyEnd)}) : t('closed')) : '') + '</small></div>';
+  kf += '<div class="kf"><span>' + t('vacancy') + '</span><b>' + (ex.vacancies ? ex.vacancies.toLocaleString('en-IN') : '—') + '</b>'
+      + '<small>' + esc(tx(ex.vacNote || '', ex.vacNoteEn || ex.vacNote || '')) + '</small></div>';
+  kf += '<div class="kf"><span>' + t('fee') + '</span><b>' + (ex.fee ? money(ex.fee.gen) : '—') + '</b>'
+      + '<small>' + (ex.fee && ex.fee.sc !== ex.fee.gen ? 'SC/ST ' + money(ex.fee.sc) : '') + '</small></div>';
+  kf += '<div class="kf"><span>' + t('age') + '</span><b>' + (ex.ageMin !== null && ex.ageMax !== null ? ex.ageMin + '–' + ex.ageMax + ' ' + t('yr') : t('not_known')) + '</b>'
+      + '<small>' + (ex.ageAsOn ? t('as_on', {d: fmt(ex.ageAsOn)}) : '') + '</small></div>';
+  kf += '<div class="kf"><span>' + t('apply_win') + '</span><b>' + (ex.applyStart ? fmtShort(ex.applyStart) : '—') + ' – ' + (ex.applyEnd ? fmtShort(ex.applyEnd) : '—') + '</b>'
+      + '<small>' + (ex.applyEnd && daysUntil(ex.applyEnd) < 0 ? t('closed') : '') + '</small></div>';
+  const ns = nextStage(ex);
+  const undated = ex.stages.filter(s => !s.d);
+  const nextLabel = ns ? esc(tx(ns.hi, ns.en)) : (undated.length ? esc(tx(undated[0].hi, undated[0].en)) : '');
+  const nextVal = ns ? fmtShort(ns.d) : (undated.length ? tx(undated[0].txtHi || '—', undated[0].txtEn || '—') : '—');
+  kf += '<div class="kf"><span>' + t('next_up') + '</span><b>' + esc(nextVal) + '</b>'
+      + '<small>' + nextLabel + '</small></div>';
+
+  /* timeline */
+  let tl = '';
+  let marked = false;
+  ex.stages.forEach(s => {
+    let cls = '';
+    if(s.d){
+      if(daysUntil(s.d) < 0) cls = 'done';
+      else if(!marked){ cls = 'now'; marked = true; }
+    }
+    tl += '<div class="tl ' + cls + '"><div class="t">' + esc(tx(s.hi, s.en)) + '</div>'
+        + '<div class="d">' + (s.d ? fmt(s.d) + (s.t ? (state.lang === 'hi' ? ' (संभावित)' : ' (tentative)') : '') : esc(tx(s.txtHi || '', s.txtEn || s.txtHi || ''))) + '</div></div>';
+  });
+
+  /* fee table */
+  let feeBlock = '';
+  if(ex.fee){
+    const rows = [
+      ['UR', ex.fee.gen], ['OBC', ex.fee.obc], ['EWS', ex.fee.ews],
+      ['SC', ex.fee.sc], ['ST', ex.fee.st], ['PwBD', ex.fee.pwbd]
+    ];
+    if(ex.fee.female !== undefined) rows.push([state.lang === 'hi' ? 'महिला' : 'Women', ex.fee.female]);
+    feeBlock = '<table><thead><tr><th>' + t('category') + '</th><th>' + t('amount') + '</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td>' + r[0] + '</td><td class="mono">' + money(r[1]) + '</td></tr>').join('')
+      + '</tbody></table>';
+  }
+  const feeNote = tx(ex.feeNote || '', ex.feeNoteEn || ex.feeNote || '');
+
+  /* cutoff */
+  let cutBlock;
+  if(ex.cutoff){
+    cutBlock = '<table><thead><tr><th>' + t('cycle') + '</th><th>UR</th><th>EWS</th><th>OBC</th><th>SC</th><th>ST</th></tr></thead><tbody>'
+      + ex.cutoff.rows.map(r => '<tr><td>' + esc(r.cycle) + '<br><small style="color:var(--ink3)">' + t('outof', {n: r.outOf}) + '</small></td>'
+          + '<td class="mono">' + r.ur.toFixed(2) + '</td><td class="mono">' + r.ews.toFixed(2) + '</td><td class="mono">' + r.obc.toFixed(2) + '</td>'
+          + '<td class="mono">' + r.sc.toFixed(2) + '</td><td class="mono">' + r.st.toFixed(2) + '</td></tr>').join('')
+      + '</tbody></table>'
+      + '<p style="font-size:12px;color:var(--ink3);margin-top:9px">' + esc(tx(ex.cutoff.noteHi, ex.cutoff.noteEn)) + '</p>';
+  } else {
+    cutBlock = '<p>' + t('cutoff_none') + '</p>';
+  }
+
+  const note = state.notes[ex.id] || '';
+
+  return '<div class="wrap"><div class="page">'
+    + '<a class="back" href="#/calendar">' + ICON.back + ' ' + t('nav_cal') + '</a>'
+    + '<div class="detail-hero" style="--c:' + c.c + '">'
+    + '<div class="cat-row"><span class="cat-tag" style="color:' + c.c + ';background:' + c.c + '14">' + catName(c) + '</span>'
+    + '<span class="badge ' + b.cls + '">' + b.txt + '</span></div>'
+    + '<h1>' + esc(ex.name) + '</h1>'
+    + '<div class="hi-name">' + esc(tx(ex.hi, ex.full)) + '</div>'
+    + '<div class="hero-note">' + esc(tx(ex.noteHi, ex.noteEn)) + '</div>'
+    + '<div class="keyfacts">' + kf + '</div>'
+    + '<div class="cta-row">'
+    + '<a class="btn btn-primary" href="' + ex.link + '" target="_blank" rel="noopener">'
+      + (ex.applyEnd && daysUntil(ex.applyEnd) < 0 ? t('official') : t('apply_now')) + ' ' + ICON.ext + '</a>'
+    + '<button class="btn btn-ghost" data-act="save" data-id="' + ex.id + '">' + (isSaved ? ICON.bookmarkFill + ' ' + t('saved') : ICON.bookmark + ' ' + t('save')) + '</button>'
+    + '</div></div>'
+
+    + '<div class="block"><h3><span class="ico">' + ICON.clock + '</span>' + t('timeline') + '</h3><div class="timeline">' + tl + '</div></div>'
+
+    + '<div class="block"><h3><span class="ico">' + ICON.check + '</span>' + t('eligibility') + '</h3>'
+    + '<p><b>' + t('your_qual') + ':</b> ' + esc(tx(ex.qualNote || '', ex.qualNoteEn || ex.qualNote || '')) + '</p>'
+    + '<p><b>' + t('age') + ':</b> ' + esc(tx(ex.ageNote || '', ex.ageNoteEn || ex.ageNote || '')) + '</p></div>'
+
+    + '<div class="block"><h3><span class="ico">' + ICON.money + '</span>' + t('fee_table') + '</h3>'
+    + (feeBlock || '<p>' + t('not_known') + '</p>')
+    + (feeNote ? '<p style="font-size:12.5px;color:var(--ink3)">' + esc(feeNote) + '</p>' : '') + '</div>'
+
+    + '<div class="block"><h3><span class="ico">' + ICON.doc + '</span>' + t('cutoff') + '</h3>' + cutBlock + '</div>'
+
+    + '<div class="block"><h3><span class="ico">' + ICON.bookmark + '</span>' + t('my_note') + '</h3>'
+    + '<div class="note-box"><textarea id="noteField" data-id="' + ex.id + '" placeholder="' + esc(t('note_ph')) + '">' + esc(note) + '</textarea></div></div>'
+
+    + '<p class="src">' + t('src_line') + ': <a href="' + ex.source + '" target="_blank" rel="noopener">' + esc(ex.sourceLabel || ex.source) + '</a>'
+    + ' · <a href="' + ex.link + '" target="_blank" rel="noopener">' + t('official') + '</a><br>'
+    + t('verified', {d: fmt('2026-12-26')}) + '</p>'
+    + '</div></div>';
+}
+
+/* ============================================================
+   eligibility page
+   ============================================================ */
+function segGroup(key, options, current){
+  return '<div class="seg">' + options.map(o =>
+    '<button data-act="seg" data-key="' + key + '" data-v="' + o.v + '" aria-pressed="' + (String(current) === String(o.v)) + '">' + o.label + '</button>'
+  ).join('') + '</div>';
+}
+function pageCheck(){
+  const p = state.profile;
+  const qualOpts = QUAL_LIST.map(q => ({v:q, label:t('qual_' + q)}));
+  const catOpts = ['UR','OBC','EWS','SC','ST'].map(c => ({v:c, label:c}));
+  const genOpts = [{v:'m', label:t('male')}, {v:'f', label:t('female')}, {v:'o', label:t('other')}];
+  const pwOpts = [{v:'false', label:t('no')}, {v:'true', label:t('yes')}];
+
+  return '<div class="wrap"><div class="page">'
+    + '<h1 class="page-title">' + t('title_check') + '</h1>'
+    + '<p class="page-sub">' + t('sub_check') + '</p>'
+    + '<div class="form-card">'
+    + '<div class="field"><label>' + t('your_qual') + '</label>' + segGroup('qual', qualOpts, p.qual) + '</div>'
+    + '<div class="field"><label>' + t('your_age') + '</label><div class="numrow">'
+    + '<input type="number" id="ageInput" min="15" max="60" value="' + p.age + '" inputmode="numeric">'
+    + '<span style="font-size:13px;color:var(--ink2)">' + (state.lang === 'hi' ? 'साल' : 'years') + '</span></div></div>'
+    + '<div class="field"><label>' + t('your_cat') + '</label>' + segGroup('cat', catOpts, p.cat) + '</div>'
+    + '<div class="field"><label>' + t('your_gender') + '</label>' + segGroup('gender', genOpts, p.gender) + '</div>'
+    + '<div class="field"><label>' + t('your_pwbd') + '</label>' + segGroup('pwbd', pwOpts, p.pwbd) + '</div>'
+    + '</div>'
+    + '<div id="verdicts">' + verdictsHTML() + '</div>'
+    + '<footer class="foot">' + t('foot') + '</footer>'
+    + '</div></div>';
+}
+function verdictsHTML(){
+  const judged = EXAMS.map(ex => ({ex, j: judge(ex)}));
+  const yes = judged.filter(x => x.j.result === 'yes');
+  const maybe = judged.filter(x => x.j.result === 'maybe');
+  const no = judged.filter(x => x.j.result === 'no');
+  const card = ({ex, j}) => {
+    const c = catOf(ex.cat);
+    const mark = j.result === 'yes' ? 'yes' : (j.result === 'maybe' ? 'maybe' : 'no');
+    const icon = j.result === 'yes' ? ICON.tick : (j.result === 'maybe' ? ICON.alert : ICON.minus);
+    const qualTxt = j.qualOk
+      ? '<span class="ok">' + t('reason_qual_ok') + '</span>'
+      : '<span class="bad">' + t('reason_qual_bad') + '</span>';
+    let ageTxt;
+    if(j.ageState === 'ok') ageTxt = '<span class="ok">' + t('reason_age_ok') + ' (' + ex.ageMin + '–' + ex.ageMax + ')</span>';
+    else if(j.ageState === 'bad') ageTxt = '<span class="bad">' + t('reason_age_bad') + ' (' + ex.ageMin + '–' + ex.ageMax + ')</span>';
+    else ageTxt = '<span class="warn">' + t('reason_age_unknown') + '</span>';
+    const relax = j.relax > 0 ? ' · ' + t('relax_note', {c: state.profile.cat, n: j.relax}) : '';
+    return '<a class="vcard ' + mark + '" href="#/exam/' + ex.id + '">'
+      + '<span class="vmark ' + mark + '">' + icon + '</span>'
+      + '<span class="vbody"><span class="vname">' + esc(ex.name) + '</span>'
+      + '<span class="vwhy">' + qualTxt + ' · ' + ageTxt + '<br>'
+      + '<span style="color:var(--ink3)">' + catName(c) + (ex.applyEnd ? ' · ' + t('last_date') + ' ' + fmtShort(ex.applyEnd) : '') + relax + '</span>'
+      + '</span></span></a>';
+  };
+  let out = '';
+  if(yes.length) out += '<h2 class="section-title">' + t('can_apply') + ' <span class="count">' + yes.length + '</span></h2><div class="verdict">' + yes.map(card).join('') + '</div>';
+  if(maybe.length) out += '<h2 class="section-title">' + t('maybe_apply') + ' <span class="count">' + maybe.length + '</span></h2><div class="verdict">' + maybe.map(card).join('') + '</div>';
+  if(no.length) out += '<h2 class="section-title">' + t('cannot_apply') + ' <span class="count">' + no.length + '</span></h2><div class="verdict">' + no.map(card).join('') + '</div>';
+  return out;
+}
+
+/* ============================================================
+   saved page
+   ============================================================ */
+function pageSaved(){
+  const items = sortExams(EXAMS.filter(ex => state.saved.indexOf(ex.id) >= 0));
+  let body;
+  if(!items.length){
+    body = '<div class="empty">' + ICON.bookmark + '<b>' + t('empty_saved') + '</b><p>' + t('empty_saved_p') + '</p></div>';
+  } else {
+    body = '<div class="list">' + items.map(ex => {
+      const note = state.notes[ex.id];
+      return examCard(ex) + (note ? '<div class="exam" style="border-left-color:var(--brand)"><div style="font-size:12.5px;color:var(--ink2)"><b>' + t('my_note') + ':</b> ' + esc(note) + '</div></div>' : '');
+    }).join('') + '</div>';
+  }
+  return '<div class="wrap"><div class="page">'
+    + '<h1 class="page-title">' + t('title_saved') + '</h1>'
+    + '<p class="page-sub">' + t('sub_saved') + '</p>'
+    + body + '<footer class="foot">' + t('foot') + '</footer></div></div>';
+}
+
+/* ============================================================
+   render + events
+   ============================================================ */
+function render(){
+  const r = route();
+  let main;
+  if(r.name === 'exam') main = pageExam(r.id);
+  else if(r.name === 'check') main = pageCheck();
+  else if(r.name === 'saved') main = pageSaved();
+  else main = pageCalendar();
+
+  document.documentElement.lang = state.lang;
+  document.title = (r.name === 'exam'
+    ? (EXAMS.find(e => e.id === r.id) || {}).name + ' — '
+    : '') + t('brand');
+  document.getElementById('app').innerHTML = header() + main + bottomNav();
+}
+
+function toggleSave(id){
+  const i = state.saved.indexOf(id);
+  if(i >= 0) state.saved.splice(i, 1); else state.saved.push(id);
+  saveState();
+}
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.getAttribute('data-act');
+  if(act === 'lang'){
+    state.lang = el.getAttribute('data-v');
+    saveState(); render(); return;
+  }
+  if(act === 'fcat'){ state.filterCat = el.getAttribute('data-v'); saveState(); render(); return; }
+  if(act === 'fstat'){ state.filterStatus = el.getAttribute('data-v'); saveState(); render(); return; }
+  if(act === 'save'){ toggleSave(el.getAttribute('data-id')); render(); return; }
+  if(act === 'seg'){
+    const key = el.getAttribute('data-key'), v = el.getAttribute('data-v');
+    if(key === 'pwbd') state.profile.pwbd = (v === 'true');
+    else state.profile[key] = v;
+    saveState();
+    render();
+    return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  if(e.target && e.target.id === 'ageInput'){
+    const v = parseInt(e.target.value, 10);
+    if(!isNaN(v) && v >= 10 && v <= 70){
+      state.profile.age = v;
+      saveState();
+      const box = document.getElementById('verdicts');
+      if(box) box.innerHTML = verdictsHTML();
+    }
+    return;
+  }
+  if(e.target && e.target.id === 'noteField'){
+    const id = e.target.getAttribute('data-id');
+    state.notes[id] = e.target.value;
+    saveState();
+  }
+});
+
+window.addEventListener('hashchange', function(){
+  render();
+  window.scrollTo(0, 0);
+});
+
+loadState();
+if(!location.hash) location.hash = '#/calendar';
+render();
+
+</script>
+</body>
+</html>
