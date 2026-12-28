@@ -36,4 +36,4 @@ vercel --prod
 
 ## License
 
-No license file is included yet. Ask the owner before you redistribute it.
+MIT. See `LICENSE`.
